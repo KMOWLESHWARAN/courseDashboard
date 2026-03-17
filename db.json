@@ -1,0 +1,78 @@
+{
+  "courses": [
+    {
+      "id": 1,
+      "title": "React Fundamentals",
+      "instructor": "Arun",
+      "duration": "6 hours",
+      "level": "Beginner",
+      "description": "Learn the core concepts of React including components, props, state and hooks.",
+      "syllabus": [
+        "Introduction to React",
+        "JSX",
+        "Components",
+        "Props and State",
+        "Hooks"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Advanced React",
+      "instructor": "Mouly",
+      "duration": "8 hours",
+      "level": "Intermediate",
+      "description": "Advanced React concepts including performance optimization and context.",
+      "syllabus": [
+        "Context API",
+        "Custom Hooks",
+        "React Performance",
+        "Code Splitting"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "JavaScript Essentials",
+      "instructor": "Aakash",
+      "duration": "10 hours",
+      "level": "Beginner",
+      "description": "Master JavaScript fundamentals including ES6+ features, async programming, and more.",
+      "syllabus": [
+        "Variables and Data Types",
+        "Functions and Scope",
+        "ES6+ Features",
+        "Async/Await",
+        "DOM Manipulation"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Node.js Backend Development",
+      "instructor": "Vikask",
+      "duration": "12 hours",
+      "level": "Intermediate",
+      "description": "Build scalable backend applications with Node.js and Express.",
+      "syllabus": [
+        "Node.js Basics",
+        "Express Framework",
+        "REST APIs",
+        "Database Integration",
+        "Authentication"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Full Stack Development",
+      "instructor": "Mohan",
+      "duration": "20 hours",
+      "level": "Advanced",
+      "description": "Complete full stack development course covering frontend, backend, and deployment.",
+      "syllabus": [
+        "Frontend with React",
+        "Backend with Node.js",
+        "Database Design",
+        "API Development",
+        "Deployment Strategies"
+      ]
+    }
+  ]
+}
