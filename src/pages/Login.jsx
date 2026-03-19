@@ -11,14 +11,18 @@ const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     // check if name is not empty
     if (name.trim()) {
-      login(name.trim());
-      toast.success(`Welcome, ${name.trim()}!`);
-      navigate('/dashboard/courses');
+      const success = await login(name.trim());
+      if (success) {
+        toast.success(`Welcome, ${name.trim()}!`);
+        navigate('/dashboard/courses');
+      } else {
+        toast.error('Login failed. Please try again.');
+      }
     } else {
       toast.error('Please enter your name');
     }

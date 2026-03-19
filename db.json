@@ -1,7 +1,24 @@
 {
+  "sessions": [
+    {
+      "id": "a229",
+      "name": "Mouly",
+      "loginTime": "2026-03-19T10:25:46.420Z"
+    },
+    {
+      "id": "9564",
+      "name": "Mouly",
+      "loginTime": "2026-03-19T10:25:51.307Z"
+    },
+    {
+      "id": "3208",
+      "name": "Aswin",
+      "loginTime": "2026-03-19T10:26:15.050Z"
+    }
+  ],
   "courses": [
     {
-      "id": 1,
+      "id": "1",
       "title": "React Fundamentals",
       "instructor": "Arun",
       "duration": "6 hours",
@@ -16,7 +33,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Advanced React",
       "instructor": "Mouly",
       "duration": "8 hours",
@@ -30,7 +47,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "JavaScript Essentials",
       "instructor": "Aakash",
       "duration": "10 hours",
@@ -45,7 +62,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Node.js Backend Development",
       "instructor": "Vikask",
       "duration": "12 hours",
@@ -60,7 +77,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Full Stack Development",
       "instructor": "Mohan",
       "duration": "20 hours",
@@ -74,5 +91,6 @@
         "Deployment Strategies"
       ]
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
