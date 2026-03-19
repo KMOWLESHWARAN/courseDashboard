@@ -3,7 +3,6 @@ import { fetchCourses } from '@/services/api';
 
 const CourseContext = createContext();
 
-// custom hook for using course context
 export const useCourses = () => {
   const context = useContext(CourseContext);
   if (!context) {
@@ -13,55 +12,51 @@ export const useCourses = () => {
 };
 
 export const CourseProvider = ({ children }) => {
-  const [courses, setCourses] = useState([]);
-  const [enrolledCourses, setEnrolledCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [allCourses, setAllCourses] = useState([]);
+  const [myEnrolledCourses, setMyEnrolledCourses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    loadCourses();
+    getCourseList();
   }, []);
 
-  // load all courses from API
-  const loadCourses = async () => {
+  const getCourseList = async () => {
     try {
-      setLoading(true);
-      const data = await fetchCourses();
-      setCourses(data);
-    } catch (error) {
-      console.error('Failed to load courses:', error);
+      setIsLoading(true);
+      const courseData = await fetchCourses();
+      setAllCourses(courseData);
+    } catch (err) {
+      console.error('Error fetching courses:', err);
     } finally {
-      setLoading(false);
+      setIsLoading(false);
     }
   };
 
-  // enroll user in a course
-  const enrollCourse = (courseId) => {
-    const course = courses.find(c => c.id === courseId);
+  const enrollInCourse = (courseId) => {
+    const selectedCourse = allCourses.find(course => course.id === courseId);
     
-    // check if course exists and user is not already enrolled
-    if (course && !enrolledCourses.find(c => c.id === courseId)) {
-      setEnrolledCourses([...enrolledCourses, course]);
+    if (selectedCourse && !myEnrolledCourses.find(course => course.id === courseId)) {
+      setMyEnrolledCourses([...myEnrolledCourses, selectedCourse]);
       return true;
     }
     
     return false;
   };
 
-  // check if user is enrolled in a course
-  const isEnrolled = (courseId) => {
-    return enrolledCourses.some(c => c.id === courseId);
+  const checkEnrollment = (courseId) => {
+    return myEnrolledCourses.some(course => course.id === courseId);
   };
 
-  const value = {
-    courses,
-    enrolledCourses,
-    enrollCourse,
-    isEnrolled,
-    loading
+  const contextValue = {
+    courses: allCourses,
+    enrolledCourses: myEnrolledCourses,
+    enrollCourse: enrollInCourse,
+    isEnrolled: checkEnrollment,
+    loading: isLoading
   };
 
   return (
-    <CourseContext.Provider value={value}>
+    <CourseContext.Provider value={contextValue}>
       {children}
     </CourseContext.Provider>
   );
